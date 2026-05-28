@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Typography Playground</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root {
+    --bg-1: #18181b;
+    --bg-2: #27272a;
+  }
+  body { background: linear-gradient(135deg, var(--bg-1) 0%, var(--bg-2) 100%); min-height: 100vh; transition: background 0.6s; }
+  @keyframes fadeIn { from { opacity: 0;} to { opacity: 1;} }
+  .fade-in { animation: fadeIn 0.4s ease-out both; }
+  @keyframes glitch {
+    0% { transform: translate(0,0); text-shadow: 2px 0 #ff00c8, -2px 0 #00fff7; }
+    20% { transform: translate(-1px,1px); text-shadow: -2px 0 #ff00c8, 2px 0 #00fff7; }
+    40% { transform: translate(1px,-1px); }
+    60% { transform: translate(-1px,0); text-shadow: 2px 0 #ff00c8, -2px 0 #00fff7; }
+    80% { transform: translate(1px,1px); }
+    100% { transform: translate(0,0); }
+  }
+  .glitch-anim { animation: glitch 0.4s steps(2) infinite; }
+  .slider { accent-color: #fb7185; }
+  .preview-text {
+    transition: font-size 0.2s, letter-spacing 0.2s, line-height 0.2s, font-weight 0.2s;
+    display: inline-block;
+    cursor: default;
+  }
+  .preview-text:hover { transform: rotate(-2deg); transition: transform 0.2s; }
+  .preset-btn { transition: all 0.2s; }
+  .preset-btn.active { box-shadow: 0 0 0 2px #fb7185; }
+</style>
+</head>
+<body class="text-zinc-100 font-sans">
+<main class="max-w-5xl mx-auto p-4 sm:p-8">
+  <header class="mb-4 flex items-center justify-between">
+    <div>
+      <h1 class="text-3xl sm:text-4xl font-bold bg-gradient-to-r from-rose-400 to-amber-300 bg-clip-text text-transparent">Typography Playground</h1>
+      <p class="text-zinc-400 text-sm mt-1">スライダー + プリセットで文字芸を作る実験場</p>
+    </div>
+    <button id="fullBtn" aria-label="全画面プレビュー" class="text-xs px-3 py-1.5 rounded bg-rose-500 hover:bg-rose-400 text-white">全画面</button>
+  </header>
+
+  <section class="bg-zinc-900/70 backdrop-blur rounded-xl border border-zinc-800 p-4 mb-4">
+    <label class="block">
+      <span class="text-xs text-zinc-400">テキスト</span>
+      <input id="textInput" type="text" aria-label="表示テキスト" value="TYPE LAB" class="w-full bg-zinc-800 text-zinc-100 rounded px-3 py-2 mt-1 border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-rose-500" />
+    </label>
+    <div class="mt-3 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+      <button class="preset-btn active text-xs py-2 rounded bg-zinc-800 hover:bg-zinc-700" data-preset="poster" aria-label="poster プリセット">poster</button>
+      <button class="preset-btn text-xs py-2 rounded bg-zinc-800 hover:bg-zinc-700" data-preset="cyber" aria-label="cyber プリセット">cyber</button>
+      <button class="preset-btn text-xs py-2 rounded bg-zinc-800 hover:bg-zinc-700" data-preset="elegant" aria-label="elegant プリセット">elegant</button>
+      <button class="preset-btn text-xs py-2 rounded bg-zinc-800 hover:bg-zinc-700" data-preset="grunge" aria-label="grunge プリセット">grunge</button>
+      <button class="preset-btn text-xs py-2 rounded bg-zinc-800 hover:bg-zinc-700" data-preset="neon" aria-label="neon プリセット">neon</button>
+      <button class="preset-btn text-xs py-2 rounded bg-zinc-800 hover:bg-zinc-700" data-preset="handwritten" aria-label="handwritten プリセット">handwritten</button>
+    </div>
+  </section>
+
+  <section class="bg-zinc-900/60 backdrop-blur rounded-xl border border-zinc-800 p-4 mb-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
+    <label class="block">
+      <span class="text-xs text-zinc-400">文字サイズ <span id="sizeVal">96</span>px</span>
+      <input id="size" type="range" min="24" max="240" value="96" class="w-full slider" aria-label="文字サイズ" />
+    </label>
+    <label class="block">
+      <span class="text-xs text-zinc-400">字間 <span id="letterVal">0</span>px</span>
+      <input id="letter" type="range" min="-10" max="50" value="0" class="w-full slider" aria-label="字間" />
+    </label>
+    <label class="block">
+      <span class="text-xs text-zinc-400">行間 <span id="lineVal">1.1</span></span>
+      <input id="lineH" type="range" min="80" max="200" value="110" class="w-full slider" aria-label="行間" />
+    </label>
+    <label class="block">
+      <span class="text-xs text-zinc-400">太さ <span id="weightVal">800</span></span>
+      <input id="weight" type="range" min="100" max="900" step="100" value="800" class="w-full slider" aria-label="フォントウェイト" />
+    </label>
+    <label class="block">
+      <span class="text-xs text-zinc-400">影の強度 <span id="shadowVal">8</span>px</span>
+      <input id="shadow" type="range" min="0" max="40" value="8" class="w-full slider" aria-label="影の強度" />
+    </label>
+    <label class="block">
+      <span class="text-xs text-zinc-400">グラデ色 1</span>
+      <input id="color1" type="color" value="#fb7185" class="w-full h-9 rounded bg-zinc-800 border border-zinc-700" aria-label="グラデーション色 1" />
+    </label>
+    <label class="block">
+      <span class="text-xs text-zinc-400">グラデ色 2</span>
+      <input id="color2" type="color" value="#fcd34d" class="w-full h-9 rounded bg-zinc-800 border border-zinc-700" aria-label="グラデーション色 2" />
+    </label>
+    <label class="block">
+      <span class="text-xs text-zinc-400">font-family</span>
+      <select id="family" aria-label="フォントファミリ" class="mt-1 w-full bg-zinc-800 text-zinc-100 rounded px-2 py-1.5 border border-zinc-700">
+        <option value="ui-sans-serif, system-ui, sans-serif" selected>sans</option>
+        <option value="ui-serif, Georgia, serif">serif</option>
+        <option value="ui-monospace, SFMono-Regular, Menlo, monospace">mono</option>
+        <option value="Comic Sans MS, cursive">cursive</option>
+      </select>
+    </label>
+  </section>
+
+  <section id="previewBox" class="bg-zinc-950/60 rounded-xl border border-zinc-800 p-6 mb-4 min-h-[280px] flex items-center justify-center text-center fade-in">
+    <div id="preview" class="preview-text" aria-live="polite">TYPE LAB</div>
+  </section>
+
+  <section class="bg-zinc-900/60 backdrop-blur rounded-xl border border-zinc-800 p-4">
+    <div class="flex items-center justify-between mb-2">
+      <span class="text-xs text-zinc-400">出力 CSS</span>
+      <button id="copyBtn" aria-label="CSS をコピー" class="text-xs px-3 py-1 rounded bg-rose-500 hover:bg-rose-400 text-white">コピー</button>
+    </div>
+    <pre id="cssOut" class="text-xs text-zinc-300 bg-zinc-950/70 rounded p-3 overflow-x-auto whitespace-pre"></pre>
+  </section>
+
+  <div id="toast" role="status" class="fixed bottom-6 left-1/2 -translate-x-1/2 hidden bg-zinc-800 text-zinc-100 px-4 py-2 rounded-lg shadow-lg border border-zinc-700"></div>
+</main>
+
+<script>
+(() => {
+  "use strict";
+  const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+  const LS_KEY = "typography-playground:saved";
+
+  const $ = id => document.getElementById(id);
+  const textInput = $("textInput");
+  const sizeEl = $("size"), letterEl = $("letter"), lineHEl = $("lineH"), weightEl = $("weight");
+  const shadowEl = $("shadow"), c1El = $("color1"), c2El = $("color2"), familyEl = $("family");
+  const preview = $("preview");
+  const cssOut = $("cssOut");
+  const previewBox = $("previewBox");
+  const toast = $("toast");
+
+  const labels = {
+    size: $("sizeVal"), letter: $("letterVal"), line: $("lineVal"),
+    weight: $("weightVal"), shadow: $("shadowVal"),
+  };
+
+  const presets = {
+    poster: { size: 140, letter: -2, lineH: 95, weight: 900, shadow: 4, c1: "#fb7185", c2: "#fcd34d", family: "ui-sans-serif, system-ui, sans-serif", bg1: "#18181b", bg2: "#3f3f46" },
+    cyber:  { size: 120, letter: 8, lineH: 100, weight: 800, shadow: 24, c1: "#22d3ee", c2: "#a78bfa", family: "ui-monospace, SFMono-Regular, Menlo, monospace", bg1: "#020617", bg2: "#1e1b4b" },
+    elegant:{ size: 80, letter: 18, lineH: 130, weight: 200, shadow: 2, c1: "#fde68a", c2: "#fef3c7", family: "ui-serif, Georgia, serif", bg1: "#1c1917", bg2: "#292524" },
+    grunge: { size: 110, letter: -4, lineH: 100, weight: 900, shadow: 14, c1: "#a16207", c2: "#78350f", family: "ui-serif, Georgia, serif", bg1: "#1c1917", bg2: "#451a03" },
+    neon:   { size: 120, letter: 6, lineH: 110, weight: 700, shadow: 30, c1: "#f472b6", c2: "#22d3ee", family: "ui-sans-serif, system-ui, sans-serif", bg1: "#0f172a", bg2: "#1e1b4b" },
+    handwritten: { size: 90, letter: 2, lineH: 130, weight: 500, shadow: 1, c1: "#fef3c7", c2: "#fed7aa", family: "Comic Sans MS, cursive", bg1: "#27272a", bg2: "#44403c" },
+  };
+
+  let currentPreset = "poster";
+
+  function updateLabels() {
+    labels.size.textContent = sizeEl.value;
+    labels.letter.textContent = letterEl.value;
+    labels.line.textContent = (parseInt(lineHEl.value,10)/100).toFixed(2);
+    labels.weight.textContent = weightEl.value;
+    labels.shadow.textContent = shadowEl.value;
+  }
+
+  function applyStyle() {
+    const size = parseInt(sizeEl.value,10);
+    const letter = parseInt(letterEl.value,10);
+    const lineH = parseInt(lineHEl.value,10) / 100;
+    const weight = parseInt(weightEl.value,10);
+    const shadow = parseInt(shadowEl.value,10);
+    const c1 = c1El.value, c2 = c2El.value;
+    const family = familyEl.value;
+
+    preview.textContent = textInput.value || " ";
+    preview.style.fontSize = size + "px";
+    preview.style.letterSpacing = letter + "px";
+    preview.style.lineHeight = lineH;
+    preview.style.fontWeight = weight;
+    preview.style.fontFamily = family;
+    preview.style.backgroundImage = "linear-gradient(135deg, " + c1 + " 0%, " + c2 + " 100%)";
+    preview.style.webkitBackgroundClip = "text";
+    preview.style.backgroundClip = "text";
+    preview.style.color = "transparent";
+    preview.style.webkitTextFillColor = "transparent";
+    preview.style.textShadow = shadow > 0 ? ("0 0 " + shadow + "px " + c1 + ", 0 " + Math.floor(shadow/3) + "px " + Math.floor(shadow/2) + "px rgba(0,0,0,0.5)") : "none";
+
+    // glitch on cyber
+    if (currentPreset === "cyber") preview.classList.add("glitch-anim");
+    else preview.classList.remove("glitch-anim");
+
+    // CSS 出力
+    const css =
+      ".typo {\n" +
+      "  font-family: " + family + ";\n" +
+      "  font-size: " + size + "px;\n" +
+      "  font-weight: " + weight + ";\n" +
+      "  letter-spacing: " + letter + "px;\n" +
+      "  line-height: " + lineH.toFixed(2) + ";\n" +
+      "  background: linear-gradient(135deg, " + c1 + " 0%, " + c2 + " 100%);\n" +
+      "  -webkit-background-clip: text;\n" +
+      "  background-clip: text;\n" +
+      "  color: transparent;\n" +
+      (shadow > 0 ? "  text-shadow: 0 0 " + shadow + "px " + c1 + ";\n" : "") +
+      "}";
+    cssOut.textContent = css;
+    save();
+  }
+
+  function applyPreset(name) {
+    const p = presets[name];
+    if (!p) return;
+    currentPreset = name;
+    sizeEl.value = p.size;
+    letterEl.value = p.letter;
+    lineHEl.value = p.lineH;
+    weightEl.value = p.weight;
+    shadowEl.value = p.shadow;
+    c1El.value = p.c1;
+    c2El.value = p.c2;
+    familyEl.value = p.family;
+    document.body.style.setProperty("--bg-1", p.bg1);
+    document.body.style.setProperty("--bg-2", p.bg2);
+    document.querySelectorAll(".preset-btn").forEach(b => {
+      b.classList.toggle("active", b.dataset.preset === name);
+    });
+    updateLabels();
+    applyStyle();
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(LS_KEY, JSON.stringify({
+        text: textInput.value, preset: currentPreset,
+        size: sizeEl.value, letter: letterEl.value, lineH: lineHEl.value, weight: weightEl.value,
+        shadow: shadowEl.value, c1: c1El.value, c2: c2El.value, family: familyEl.value,
+      }));
+    } catch(_) {}
+  }
+  function load() {
+    try {
+      const raw = localStorage.getItem(LS_KEY);
+      if (!raw) return false;
+      const s = JSON.parse(raw);
+      if (s.preset) {
+        applyPreset(s.preset);
+      }
+      if (s.text !== undefined) textInput.value = s.text;
+      if (s.size) sizeEl.value = s.size;
+      if (s.letter !== undefined) letterEl.value = s.letter;
+      if (s.lineH) lineHEl.value = s.lineH;
+      if (s.weight) weightEl.value = s.weight;
+      if (s.shadow !== undefined) shadowEl.value = s.shadow;
+      if (s.c1) c1El.value = s.c1;
+      if (s.c2) c2El.value = s.c2;
+      if (s.family) familyEl.value = s.family;
+      return true;
+    } catch(_) { return false; }
+  }
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.remove("hidden");
+    setTimeout(() => toast.classList.add("hidden"), 1500);
+  }
+
+  // events
+  textInput.addEventListener("input", () => { applyStyle(); });
+  [sizeEl, letterEl, lineHEl, weightEl, shadowEl, c1El, c2El, familyEl].forEach(el => {
+    el.addEventListener("input", () => { updateLabels(); applyStyle(); });
+    el.addEventListener("change", () => { updateLabels(); applyStyle(); });
+  });
+  document.querySelectorAll(".preset-btn").forEach(btn => {
+    btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+  });
+
+  $("copyBtn").addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(cssOut.textContent || "");
+      showToast("CSS をコピーしました");
+    } catch (_) {
+      showToast("コピーに失敗しました");
+    }
+  });
+
+  $("fullBtn").addEventListener("click", () => {
+    if (previewBox.requestFullscreen) {
+      previewBox.requestFullscreen().catch(()=>{});
+    }
+  });
+
+  // init
+  if (!load()) applyPreset("poster");
+  updateLabels();
+  applyStyle();
+})();
+</script>
+</body>
+</html>
